@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Bloomkeeper — a cozy gardening game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #2c4a2c; height: 100%; overflow: hidden; }
+  #wrap { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100vw; max-height: 100vh; aspect-ratio: 1280 / 720; background: #8fce6e; touch-action: none; }
+  .touch { position: absolute; display: none; }
+  @media (pointer: coarse) { .touch { display: block; } }
+  #stick { left: 24px; bottom: 24px; width: 110px; height: 110px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.5); }
+  #knob { position: absolute; left: 35px; top: 35px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.75); }
+  .btn { right: 24px; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.25); color: #fff; font: bold 22px sans-serif;
+    display: flex; align-items: center; justify-content: center; user-select: none; }
+  #btn-a { bottom: 96px; }
+  #btn-b { bottom: 24px; right: 104px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="stick" class="touch"><div id="knob"></div></div>
+  <div id="btn-a" class="touch btn">E</div>
+  <div id="btn-b" class="touch btn">F</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
